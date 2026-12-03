@@ -1,0 +1,2 @@
+mcp>=1.28.1,<2
+agentic-pymol @ git+https://github.com/Arcadia-Science/agentic-pymol.git@aa6a3b5bf5602d8327129740f0a2cd6e6463fed7
