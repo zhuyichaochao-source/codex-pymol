@@ -6,13 +6,14 @@
 
 ```bash
 sudo apt update
-sudo apt install git python3-venv pymol
+sudo apt install git python3-venv
+conda create -y -n codex-pymol-desktop -c conda-forge python=3.11 pymol-open-source=3.1
 git clone https://github.com/zhuyichaochao-source/codex-pymol.git
 cd codex-pymol
 bash install-linux.sh
 ```
 
-打开 PyMOL，将安装程序最后输出的 `run` 命令粘贴到 PyMOL 命令栏。然后在 Codex 中信任并打开本仓库，新建聊天，即可调用下面的示例。Linux 复测命令见英文首页。
+使用已安装的 Conda 运行 `conda run -n codex-pymol-desktop pymol` 打开窗口，将安装程序最后输出的 `run` 命令粘贴到 PyMOL 命令栏。然后在 Codex 中信任并打开本仓库，新建聊天，即可调用下面的示例。Linux 复测命令见英文首页。
 
 # Codex 控制 PyMOL · v0.1.0-beta.1
 

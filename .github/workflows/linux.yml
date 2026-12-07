@@ -8,6 +8,10 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y python3-venv pymol xvfb xauth
+      - run: sudo apt-get update && sudo apt-get install -y python3-venv xvfb xauth
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: desktop
+          create-args: python=3.11 pymol-open-source=3.1
       - run: bash install-linux.sh
-      - run: xvfb-run -a .venv/bin/python tests/smoke.py --pymol-python /usr/bin/python3 --plugin-root .venv/agentic-pymol
+      - run: xvfb-run -a .venv/bin/python tests/smoke.py --pymol-python "$MAMBA_ROOT_PREFIX/envs/desktop/bin/python" --plugin-root .venv/agentic-pymol
