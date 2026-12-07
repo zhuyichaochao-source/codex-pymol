@@ -1,0 +1,13 @@
+name: Linux smoke test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-venv pymol xvfb xauth
+      - run: bash install-linux.sh
+      - run: xvfb-run -a .venv/bin/python tests/smoke.py --pymol-python /usr/bin/python3 --plugin-root .venv/agentic-pymol
